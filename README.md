@@ -2,7 +2,19 @@
 
 Send Markdown files to your Kindle as beautifully formatted EPUBs. Converts `.md` → `.epub` with automatic image embedding, chapter detection, and clean typography — then delivers it wirelessly via Amazon's Send-to-Kindle email service.
 
-Works as a standalone CLI tool or as a [pi](https://github.com/earendil-works/pi-coding-agent) skill.
+Works as a standalone CLI tool or as a skill for [pi](https://github.com/earendil-works/pi-coding-agent), Claude Code, and other AI coding agents.
+
+## Quick Start — Just tell your agent
+
+Copy and paste this into your AI agent. It handles everything: install, dependencies, and first-time setup.
+
+> Install send-to-kindle from https://github.com/blaiseliu/send-to-kindle — clone it into my skills directory, install the Python dependencies (markdown and EbookLib), and help me set up my Kindle email and Gmail app password.
+
+Then send your first file:
+
+> Send this file to my Kindle: ~/Documents/my-article.md
+
+That's it. Need more detail? Keep reading.
 
 ## Features
 
