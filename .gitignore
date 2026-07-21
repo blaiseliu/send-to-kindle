@@ -1,0 +1,13 @@
+# Generated EPUBs (user's working files)
+*.epub
+
+# Python
+__pycache__/
+*.pyc
+
+# User config (contains email + SMTP credentials)
+config.json
+
+# IDE
+.vscode/
+.idea/
