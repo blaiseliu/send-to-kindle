@@ -43,11 +43,24 @@ Both are pure Python — no system packages needed.
 
 ## Installation
 
+### Standalone CLI
+
 ```bash
-git clone https://github.com/YOUR_USERNAME/send-to-kindle.git
+git clone https://github.com/blaiseliu/send-to-kindle.git
 cd send-to-kindle
 pip3 install markdown EbookLib
 ```
+
+### As a pi skill (recommended for pi users)
+
+Clone directly into your skills directory — no extra config needed:
+
+```bash
+git clone https://github.com/blaiseliu/send-to-kindle.git ~/.pi/agent/skills/send-to-kindle
+pip3 install markdown EbookLib
+```
+
+The skill is active immediately in every pi workspace. See [Using with AI Coding Agents](#using-with-ai-coding-agents) below for first-time setup.
 
 ## Configuration
 
@@ -81,21 +94,69 @@ python3 scripts/send_to_kindle.py --reconfigure article.md
 
 The EPUB is generated next to the source `.md` file, then emailed. Your Kindle receives it in 2–5 minutes.
 
-## Using as a pi skill
+## Using with AI Coding Agents
 
-The included `SKILL.md` makes this a native pi skill. Install it:
+You can install `send-to-kindle` as a skill so your AI agent handles everything — you just say what you want in plain English.
 
-```bash
-cp send-to-kindle.skill ~/.pi/agent/skills/
-```
+### pi Coding Agent
 
-Then in any pi session, just say:
+1. **Install the skill:**
 
-> "Send this to my Kindle"
+   ```bash
+   cp /path/to/send-to-kindle.skill ~/.pi/agent/skills/
+   ```
 
-> "Kindle this article for me"
+   Or just clone the repo into your skills directory:
 
-The skill triggers automatically and handles config, conversion, and delivery.
+   ```bash
+   git clone https://github.com/blaiseliu/send-to-kindle.git ~/.pi/agent/skills/send-to-kindle
+   ```
+
+2. **First-time setup — give the skill your emails:**
+
+   Open any pi session and say:
+
+   > "I want to set up send-to-kindle. My Kindle email is `yourname_xyz@kindle.com`, my approved sender email is `you@gmail.com`, and my SMTP server is Gmail. Please save my configuration."
+
+   The agent will save your settings to `~/.config/send-to-kindle/config.json`. Next, it will prompt for your **Gmail app password** (see Prerequisites above to generate one). Provide it when asked.
+
+3. **Send your first test:**
+
+   > "Send this file to my Kindle: ~/Documents/my-article.md"
+
+   Or just paste the file path — even a casual prompt works:
+
+   > "Kindle this for me: notes.md"
+
+   > "Can you send chapter3.md to my Paperwhite?"
+
+   The agent reads the skill, runs the conversion, and delivers the EPUB. You'll see it on your Kindle in a few minutes.
+
+### Claude Code
+
+1. **Install:** Copy the repo folder to your project.
+
+2. **Register the skill** by adding to your `.claude/settings.json`:
+
+   ```json
+   {
+     "skills": {
+       "send-to-kindle": "./send-to-kindle/SKILL.md"
+     }
+   }
+   ```
+
+3. **Setup and send** the same way as pi — just tell Claude what you want:
+
+   > "Set up send-to-kindle with mykindle@kindle.com and me@gmail.com"
+
+   > "Send README.md to my Kindle"
+
+### Any AI Agent (manual CLI)
+
+If your agent doesn't support skills, give it these instructions:
+
+> "Run `python3 scripts/send_to_kindle.py <file.md>` from the send-to-kindle repo. On first run it will prompt for Kindle email, SMTP host (smtp.gmail.com), port (587), username, app password, and sender email. Save these when prompted. Then it converts .md to .epub and emails it to the Kindle."
 
 ## Troubleshooting
 
